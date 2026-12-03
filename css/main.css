@@ -1,3 +1,13 @@
+/* ---------- Colour scheme ----------
+   Navy    #1b3a57  header, footer, headings
+   Orange  #ffa04d  language button (on navy) / #b4540f (on white)
+   White   #ffffff  text on navy, hover background
+*/
+
+html {
+    scroll-padding-top: 4em; /* keep anchor targets clear of the sticky header */
+}
+
 body {
     background-color: #cfe3f1; /* fallback while the image loads */
     background-image: url("/media/background-grishma-v.jpg");
@@ -5,152 +15,243 @@ body {
     background-size: cover;
     background-position: center;
     font-family:'Helvetica', 'Arial', 'Sans-Serif';
-    margin: auto;
-    width: 90%;
-    
+    margin: 0;
+    min-height: 100vh;
+    /* column layout so the footer sits at the bottom of short pages */
+    display: flex;
+    flex-direction: column;
 }
 
-.content-container{
+main {
+    flex: 1 0 auto;
+}
+
+.content-container {
     background-color: white;
+    box-sizing: border-box;
+    width: 90%;
+    margin: 1.2em auto;
     padding: 1em;
 }
-/* a {
-    text-decoration: none;
-    color: #3b6384;
-}
-a:hover {
-    text-decoration: underline;
-} */
 
-
+/* ----- links in the page text ----- */
 a:link { /* unvisited link */
-  color: #3b6384;
+    color: #1a5490;
 }
 
 a:visited { /* visited link */
-  color: #3b3f84;
+    color: #5b3a8e;
 }
 
 a:hover { /* mouse over link */
-  color: #3b8480;
+    color: #b4540f;
 }
 
 a:active { /* selected link */
-  color: #3b8480;
+    color: #b4540f;
 }
 
-/* ---------- Colour scheme ----------
-   Navy   #1b3a57  navigation bar (high contrast against the pale snow)
-   Orange #b4540f  language button (taken from the hut in the painting)
-   White  #ffffff  text on those, and the hover background
-*/
+/* ---------- Header / main navigation ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #1b3a57;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    box-sizing: border-box;
+    width: 90%;
+    margin: 0 auto;
+    padding: 6px 0;
+}
+
+.js .nav-links:not(.collapsed) {
+    flex-wrap: nowrap; /* script collapses the menu instead of wrapping */
+}
 
 .nav-links ul {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 4px;
     list-style: none;
     margin: 0;
-    padding: 6px 10px;
+    padding: 0;
 }
 
-.nav-links ul li {
-    display: block;
+.js .nav-links:not(.collapsed) ul {
+    flex-wrap: nowrap;
+}
+
+.nav-links .menu {
+    flex: 1 1 auto;
+}
+
+.nav-links .lang-menu {
+    margin-left: auto; /* right-justify the language button */
+}
+
+.nav-links li {
     margin: 0;
 }
 
-.nav-links ul li a {
+.nav-links a {
     display: block;
     padding: 0.45em 0.9em;
     border: 2px solid transparent;
     border-radius: 4px;
     font-weight: bold;
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 0.15s, color 0.15s;
 }
 
-/* ----- main navigation bar (top of page) ----- */
-nav.nav-links {
-    background-color: rgba(27, 58, 87, 0.95);
-    border-radius: 6px;
-    margin-top: 1em;
-}
-
-nav.nav-links ul li a:link,
-nav.nav-links ul li a:visited {
+/* main menu links: white on navy */
+.nav-links .menu a:link,
+.nav-links .menu a:visited {
     color: #ffffff;
     background-color: transparent;
 }
 
 /* hover / keyboard focus: swap text and background colours */
-nav.nav-links ul li a:hover,
-nav.nav-links ul li a:focus-visible {
+.nav-links .menu a:hover,
+.nav-links .menu a:focus-visible {
     color: #1b3a57;
     background-color: #ffffff;
 }
 
-/* clicked (and while focused after a click): underline */
-nav.nav-links ul li a:active,
-nav.nav-links ul li a:focus {
-    text-decoration: underline;
-}
-
-/* ----- language button: right-justified, different colour ----- */
-nav.nav-links ul li.lang {
-    margin-left: auto; /* pushes it to the right edge */
-}
-nav.nav-links ul li.lang + li.lang {
-    margin-left: 0; /* if there are two language buttons, keep them together */
-}
-
-nav.nav-links ul li.lang a:link,
-nav.nav-links ul li.lang a:visited {
-    color: #ffffff;
-    background-color: #b4540f;
-}
-
-nav.nav-links ul li.lang a:hover,
-nav.nav-links ul li.lang a:focus-visible {
-    color: #b4540f;
-    background-color: #ffffff;
-    border-color: #b4540f;
-}
-
-/* ----- footer ----- */
-footer.nav-links {
-    background-color: rgba(255, 255, 255, 0.88);
-    border-radius: 6px;
-    margin: 1em 0;
-    font-size: .8em;
-}
-
-footer.nav-links ul li {
-    color: #1b3a57;
-}
-
-footer.nav-links ul li a:link,
-footer.nav-links ul li a:visited {
-    color: #1b3a57;
+/* language link: orange text, same background as the rest of the bar */
+.nav-links .lang a:link,
+.nav-links .lang a:visited {
+    color: #ffa04d;
     background-color: transparent;
 }
 
-footer.nav-links ul li a:hover,
-footer.nav-links ul li a:focus-visible {
+/* hover / keyboard focus: background becomes orange */
+.nav-links .lang a:hover,
+.nav-links .lang a:focus-visible {
+    color: #1b3a57;
+    background-color: #ffa04d;
+}
+
+/* clicked (and while focused after a click): underline */
+.nav-links a:active,
+.nav-links a:focus {
+    text-decoration: underline;
+}
+
+/* ----- hamburger button (only shown when the menu is collapsed) ----- */
+
+.nav-toggle {
+    display: none;
+    padding: 0.45em 0.6em;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    background-color: transparent;
     color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+    color: #1b3a57;
+    background-color: #ffffff;
+}
+
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+    display: block;
+    width: 1.4em;
+    height: 3px;
+    border-radius: 2px;
+    background-color: currentColor;
+}
+
+.nav-toggle-bars {
+    position: relative;
+    margin: 0.5em 0;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.nav-toggle-bars::before {
+    top: -0.4em;
+}
+
+.nav-toggle-bars::after {
+    top: 0.4em;
+}
+
+/* collapsed layout: [hamburger] ............ [language]
+                     menu items stacked underneath when opened */
+
+.nav-links.collapsed .nav-toggle {
+    display: block;
+    order: 1;
+}
+
+.nav-links.collapsed .lang-menu {
+    order: 2;
+}
+
+.nav-links.collapsed .menu {
+    display: none;
+    order: 3;
+    flex: 0 0 100%;
+    flex-direction: column;
+    max-height: 70vh;
+    overflow-y: auto;
+    margin-top: 4px;
+}
+
+.nav-links.collapsed.open .menu {
+    display: flex;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    flex-shrink: 0;
     background-color: #1b3a57;
+    color: #e6eef5;
+    font-size: .85em;
+    padding: 0.8em 0;
 }
 
-footer.nav-links ul li a:active,
-footer.nav-links ul li a:focus {
-    text-decoration: underline;
+.site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5em;
+    box-sizing: border-box;
+    width: 90%;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
 }
 
-/* attribution link inside the footer text: always underlined so it reads as a link */
-footer.nav-links ul li em a {
-    display: inline;
-    padding: 0.1em 0.3em;
-    text-decoration: underline;
+/* ordinary links, coloured to be readable on navy */
+.site-footer a:link {
+    color: #9fcdf5;
+}
+
+.site-footer a:visited {
+    color: #c4b8f5;
+}
+
+.site-footer a:hover,
+.site-footer a:active {
+    color: #7fe3d6;
 }
 
 h1 {
@@ -167,13 +268,13 @@ li {
     line-height: 1.4em;
 }
 .fancy-list > li {
-    color: #016d18;
+    color: #1b3a57;
     font-size: 1.2em;
     line-height: 1.6em;
 }
 
 figcaption p {
-    color: #016d18;
+    color: #1b3a57;
     font-size: 0.8em;
 }
 

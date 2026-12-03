@@ -1,33 +1,45 @@
 <!DOCTYPE html>
-	<html>
-		<head>
-			<title>{{ page.title }} | RAD Kits</title>
-			<!-- link to main stylesheet -->
-			<link rel="stylesheet" type="text/css" href="/css/main.css" />
-            <link rel="icon" href="/media/icon_en.svg" />
-        </head>
-		<body>
-			<nav class="nav-links">
-	    		<ul>
-	        		<li><a href="/en/">Home</a></li>
-		        	<li><a href="/en/usage">Using the RAD Kit</a></li>
-	        		<li><a href="/en/science">Science</a></li>
-                    <li><a href="/en/guide">Activity Guide</a></li>
-                    <li><a href="/en/order">Order</a></li>
-                    <li class="lang"><a href="/fr/" lang="fr" hreflang="fr">Français</a></li>
-	    		</ul>
-			</nav>
-			<div class="content-container">
-			
-			{{ content }}
-			
-			</div>
-			<footer class="nav-links">
-	    		<ul>
-	        		<li><a href="mailto:felix.st-amour@mail.mcgill.ca">Email</a></li>
-	        		<li><a href="https://github.com/Radio-Astronomy-Demonstration/">GitHub</a></li>
-                    <li><em>Background image credit: <a href="https://www.grishmavillustration.com/">Grishma V.</a></em></li>
-				</ul>
-			</footer>
-		</body>
-	</html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }} | RAD Kits</title>
+    <!-- link to main stylesheet -->
+    <link rel="stylesheet" type="text/css" href="/css/main.css" />
+    <link rel="icon" href="/media/icon_en.svg" />
+    <script src="/js/nav.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-links" aria-label="Main navigation">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+                <span class="nav-toggle-bars" aria-hidden="true"></span>
+            </button>
+            <ul class="menu" id="nav-menu">
+                <li><a href="/en/">Home</a></li>
+                <li><a href="/en/usage">Using the RAD Kit</a></li>
+                <li><a href="/en/science">Science</a></li>
+                <li><a href="/en/guide">Activity Guide</a></li>
+                <li><a href="/en/order">Order</a></li>
+            </ul>
+            <ul class="lang-menu">
+                <li class="lang"><a href="/fr/" lang="fr-CA" hreflang="fr-CA">Français</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="content-container">
+
+{{ content }}
+
+        </div>
+    </main>
+    <footer class="site-footer">
+        <ul>
+            <li><a href="mailto:felix.st-amour@mail.mcgill.ca">Email</a></li>
+            <li><a href="https://github.com/Radio-Astronomy-Demonstration/">GitHub</a></li>
+            <li><em>Background art drawn by <a href="https://www.grishmavillustration.com/">Grishma V.</a></em></li>
+        </ul>
+    </footer>
+</body>
+</html>
