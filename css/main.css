@@ -1,7 +1,9 @@
 body {
-    background-image: url("/media/cosmic-dark-age.jpg");
+    background-color: #cfe3f1; /* fallback while the image loads */
+    background-image: url("/media/background-grishma-v.jpg");
     background-attachment: fixed;
     background-size: cover;
+    background-position: center;
     font-family:'Helvetica', 'Arial', 'Sans-Serif';
     margin: auto;
     width: 90%;
@@ -37,22 +39,118 @@ a:active { /* selected link */
   color: #3b8480;
 }
 
+/* ---------- Colour scheme ----------
+   Navy   #1b3a57  navigation bar (high contrast against the pale snow)
+   Orange #b4540f  language button (taken from the hut in the painting)
+   White  #ffffff  text on those, and the hover background
+*/
+
 .nav-links ul {
-    /* font-family:'Helvetica', 'Arial', 'Sans-Serif'; */
-    padding: 0px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
     list-style: none;
+    margin: 0;
+    padding: 6px 10px;
 }
 
 .nav-links ul li {
-    display: inline;
-    margin-right: 20px;
-    color: #ccc;
+    display: block;
+    margin: 0;
 }
 
 .nav-links ul li a {
+    display: block;
+    padding: 0.45em 0.9em;
+    border: 2px solid transparent;
+    border-radius: 4px;
     font-weight: bold;
-    color: white;
     text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+/* ----- main navigation bar (top of page) ----- */
+nav.nav-links {
+    background-color: rgba(27, 58, 87, 0.95);
+    border-radius: 6px;
+    margin-top: 1em;
+}
+
+nav.nav-links ul li a:link,
+nav.nav-links ul li a:visited {
+    color: #ffffff;
+    background-color: transparent;
+}
+
+/* hover / keyboard focus: swap text and background colours */
+nav.nav-links ul li a:hover,
+nav.nav-links ul li a:focus-visible {
+    color: #1b3a57;
+    background-color: #ffffff;
+}
+
+/* clicked (and while focused after a click): underline */
+nav.nav-links ul li a:active,
+nav.nav-links ul li a:focus {
+    text-decoration: underline;
+}
+
+/* ----- language button: right-justified, different colour ----- */
+nav.nav-links ul li.lang {
+    margin-left: auto; /* pushes it to the right edge */
+}
+nav.nav-links ul li.lang + li.lang {
+    margin-left: 0; /* if there are two language buttons, keep them together */
+}
+
+nav.nav-links ul li.lang a:link,
+nav.nav-links ul li.lang a:visited {
+    color: #ffffff;
+    background-color: #b4540f;
+}
+
+nav.nav-links ul li.lang a:hover,
+nav.nav-links ul li.lang a:focus-visible {
+    color: #b4540f;
+    background-color: #ffffff;
+    border-color: #b4540f;
+}
+
+/* ----- footer ----- */
+footer.nav-links {
+    background-color: rgba(255, 255, 255, 0.88);
+    border-radius: 6px;
+    margin: 1em 0;
+    font-size: .8em;
+}
+
+footer.nav-links ul li {
+    color: #1b3a57;
+}
+
+footer.nav-links ul li a:link,
+footer.nav-links ul li a:visited {
+    color: #1b3a57;
+    background-color: transparent;
+}
+
+footer.nav-links ul li a:hover,
+footer.nav-links ul li a:focus-visible {
+    color: #ffffff;
+    background-color: #1b3a57;
+}
+
+footer.nav-links ul li a:active,
+footer.nav-links ul li a:focus {
+    text-decoration: underline;
+}
+
+/* attribution link inside the footer text: always underlined so it reads as a link */
+footer.nav-links ul li em a {
+    display: inline;
+    padding: 0.1em 0.3em;
+    text-decoration: underline;
 }
 
 h1 {
@@ -64,10 +162,6 @@ p {
     line-height: 1.4em; */
     color: #333;
     text-align: justify;
-}
-footer {
-    border-top: 1px solid #d5d5d5;
-    font-size: .8em;
 }
 li {
     line-height: 1.4em;
