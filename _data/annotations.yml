@@ -1,0 +1,63 @@
+# Annotations drawn on top of the photos in the "Using the RAD kit" pages.
+#
+# Only the plain photo is stored in /media. The boxes, arrows and text labels
+# are drawn as SVG by _includes/annotated-image.html, so changing a label is
+# just a matter of editing the text here.
+#
+# All coordinates are in the units of the picture's own coordinate system
+# (width x height below, i.e. the photo's pixels x 4/3).
+#
+# labels:
+#   x, y   position of the first line of text (y is the text's baseline)
+#   lines  one entry per line of text
+#   Each label has an "en" and an "fr" version; the page picks one with
+#   lang="en" or lang="fr" when it includes the picture.
+#
+# Colours and font sizes live in css/main.css (.annotation-*).
+
+circuit_board_no_batteries:
+  image: /media/assembly-photos/circuit-board-no-batteries.jpg
+  width: 2133.3333
+  height: 1600
+  boxes:
+    - { x: 819.59, y: 201.57, width: 609.45, height: 243.43 }
+    - { x: 1444.67, y: 210.57, width: 338.51, height: 605.06 }
+  arrows:
+    - { x1: 1697.37, y1: 1071.35, x2: 1982.39, y2: 857.59 }
+    - { x1: 1275.04, y1: 1334.17, x2: 1582.95, y2: 1382.52 }
+  labels:
+    - en: { x: 809.84, y: 187.83, lines: ["Instructions"] }
+      fr: { x: 809.84, y: 187.83, lines: ["Instructions"] }
+    - en: { x: 1442.67, y: 198.82, lines: ["Modes"] }
+      fr: { x: 1442.67, y: 198.82, lines: ["Modes"] }
+    - en: { x: 1934.04, y: 396.99, lines: ["–"] }
+      fr: { x: 1934.04, y: 396.99, lines: ["–"] }
+    - en: { x: 1964.57, y: 1353.83, lines: ["+"] }
+      fr: { x: 1964.57, y: 1353.83, lines: ["+"] }
+    - en: { x: 1460.71, y: 1160.42, lines: ["2 x AA"] }
+      fr: { x: 1460.71, y: 1160.42, lines: ["2 x AA"] }
+    - en: { x: 794.48, y: 1356.37, lines: ["on/off switch"] }
+      fr: { x: 305.88, y: 1358.92, lines: ["interrupteur marche/arrêt"] }
+
+circuit_board_on:
+  image: /media/assembly-photos/circuit-board-on.jpg
+  width: 1701.3333
+  height: 1216
+  boxes: []
+  arrows:
+    - { x1: 432.35, y1: 949.06, x2: 255.19, y2: 873.13 }
+    - { x1: 993.48, y1: 414.95, x2: 795.23, y2: 594.22 }
+    - { x1: 1063.54, y1: 659.54, x2: 1190.09, y2: 507.69 }
+    - { x1: 1183.80, y1: 925.45, x2: 1285.03, y2: 997.15 }
+    - { x1: 281.19, y1: 414.61, x2: 175.74, y2: 473.66 }
+  labels:
+    - en: { x: 301.59, y: 398.60, lines: ["mode", "button"] }
+      fr: { x: 301.59, y: 398.60, lines: ["bouton", "de mode"] }
+    - en: { x: 315.89, y: 1035.42, lines: ["microphone"] }
+      fr: { x: 315.89, y: 1035.42, lines: ["microphone"] }
+    - en: { x: 891.82, y: 384.51, lines: ["lights"] }
+      fr: { x: 813.79, y: 392.94, lines: ["lumières"] }
+    - en: { x: 1015.01, y: 734.29, lines: ["mode #"] }
+      fr: { x: 1015.01, y: 734.29, lines: ["# de mode"] }
+    - en: { x: 1066.01, y: 901.47, lines: ["switch"] }
+      fr: { x: 977.43, y: 899.36, lines: ["interrupteur"] }

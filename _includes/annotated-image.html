@@ -1,0 +1,36 @@
+{%- comment -%}
+  Draws a photo with boxes, arrows and text labels on top, as an inline SVG.
+  The data comes from _data/annotations.yml.
+
+  Parameters:
+    name  key of the picture in _data/annotations.yml
+    lang  "en" or "fr": which version of the labels to show
+    alt   description of the picture for screen readers
+{%- endcomment -%}
+{%- assign picture = site.data.annotations[include.name] -%}
+{%- assign uid = include.name | append: "-" | append: include.lang -%}
+<svg class="annotated-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ picture.width }} {{ picture.height }}" role="img" aria-label="{{ include.alt | escape }}">
+    <defs>
+        <marker id="arrowhead-{{ uid }}" markerWidth="1" markerHeight="1" viewBox="0 0 1 1" refX="0" refY="0" orient="auto-start-reverse" style="overflow: visible">
+            <path class="annotation-arrowhead" transform="scale(0.5)" d="M 5.77,0 -2.88,5 V -5 Z" />
+        </marker>
+    </defs>
+    <image href="{{ picture.image }}" width="{{ picture.width }}" height="{{ picture.height }}" preserveAspectRatio="none" />
+    {%- for box in picture.boxes %}
+    <rect class="annotation-box" x="{{ box.x }}" y="{{ box.y }}" width="{{ box.width }}" height="{{ box.height }}" />
+    {%- endfor %}
+    {%- for arrow in picture.arrows %}
+    <line class="annotation-arrow" x1="{{ arrow.x1 }}" y1="{{ arrow.y1 }}" x2="{{ arrow.x2 }}" y2="{{ arrow.y2 }}" marker-end="url(#arrowhead-{{ uid }})" />
+    {%- endfor %}
+    {%- for label in picture.labels %}
+    {%- assign words = label[include.lang] %}
+    <g class="annotation-label">
+        <rect class="annotation-label-bg" />
+        <text x="{{ words.x }}" y="{{ words.y }}">
+            {%- for line in words.lines -%}
+            <tspan x="{{ words.x }}" dy="{% if forloop.first %}0{% else %}1em{% endif %}">{{ line | escape }}</tspan>
+            {%- endfor -%}
+        </text>
+    </g>
+    {%- endfor %}
+</svg>

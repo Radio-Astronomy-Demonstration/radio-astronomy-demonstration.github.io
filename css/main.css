@@ -1,6 +1,6 @@
 /* ---------- Colour scheme ----------
    Navy    #1b3a57  header, footer, headings
-   Orange  #ffa04d  language button (on navy) / #b4540f (on white)
+   Orange  #ffa04d  language link (on navy), annotation boxes and arrows / #b4540f (on white)
    White   #ffffff  text on navy, hover background
 */
 
@@ -286,4 +286,53 @@ figcaption p {
     flex: 50%;
     padding: 0;
     margin: 5px;
+}
+/* ---------- Annotated pictures (see _includes/annotated-image.html) ---------- */
+
+.annotated-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* orange boxes and arrows (same orange as the language link in the header) */
+.annotation-box {
+    fill: none;
+    stroke: #ffa04d;
+    stroke-width: 10;
+}
+
+.annotation-arrow {
+    stroke: #ffa04d;
+    stroke-width: 10;
+}
+
+.annotation-arrowhead {
+    fill: #ffa04d;
+}
+
+/* white text on a navy background; sizes are in the picture's own units */
+.annotation-label text {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 85.3333px;
+    fill: #ffffff;
+    /* fallback without JavaScript: a navy outline around the letters */
+    paint-order: stroke;
+    stroke: #1b3a57;
+    stroke-width: 24px;
+    stroke-linejoin: round;
+}
+
+.annotation-label-bg {
+    display: none;
+    fill: #1b3a57;
+}
+
+/* js/annotations.js draws the navy boxes and adds this class */
+.labels-boxed .annotation-label-bg {
+    display: inline;
+}
+
+.labels-boxed .annotation-label text {
+    stroke: none;
 }
