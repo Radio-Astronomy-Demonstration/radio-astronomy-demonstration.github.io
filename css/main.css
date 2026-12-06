@@ -278,15 +278,39 @@ figcaption p {
     font-size: 0.8em;
 }
 
+/* Side-by-side pictures. js/image-layout.js sets --image-weight on each figure
+   (wider pictures get more room) and adds "stacked" when the row is too narrow. */
 .img-container {
     display: flex;
 }
 
 .img-container figure {
-    flex: 50%;
+    flex: var(--image-weight, 1) 1 0%;
+    min-width: 0;
     padding: 0;
     margin: 5px;
 }
+
+.img-container.stacked {
+    flex-direction: column;
+}
+
+.img-container.stacked figure {
+    flex: none;
+}
+
+/* without JavaScript: stack on narrow screens */
+@media (max-width: 40em) {
+    html:not(.js) .img-container {
+        flex-direction: column;
+    }
+
+    html:not(.js) .img-container figure {
+        flex: none;
+    }
+}
+
+
 /* ---------- Annotated pictures (see _includes/annotated-image.html) ---------- */
 
 .annotated-image {
